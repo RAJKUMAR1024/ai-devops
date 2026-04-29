@@ -1,0 +1,205 @@
+{
+  "scan_timestamp": "2026-04-29T13:30:47.940423",
+  "model": "qwen2.5-coder:0.5b",
+  "repo": "D:\\Training\\AI_DevOps_MCP\\Labs\\ai-devops\\sample-python-repo",
+  "files_scanned": 3,
+  "results": [
+    {
+      "file": "app.py",
+      "issues": [
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL",
+          "category": "SQL Injection",
+          "line_range": "27-34",
+          "description": "Insecure SQL query concatenation and parameterization.",
+          "recommendation": "Use parameterized queries or use prepared statements to prevent SQL injection."
+        },
+        {
+          "id": "SAST-002",
+          "severity": "CRITICAL",
+          "category": "Hardcoded Credentials / Secrets",
+          "line_range": "16-25",
+          "description": "Insecure password handling.",
+          "recommendation": "Use environment variables or secure vaults to store passwords."
+        },
+        {
+          "id": "SAST-003",
+          "severity": "CRITICAL",
+          "category": "Insecure Deserialization (pickle, yaml.load)",
+          "line_range": "26-31",
+          "description": "No rate limiting in deserialization.",
+          "recommendation": "Implement rate limiting or use secure serialization formats."
+        },
+        {
+          "id": "SAST-004",
+          "severity": "CRITICAL",
+          "category": "Weak Cryptography / Token Generation",
+          "line_range": "27-34",
+          "description": "No secure token generation.",
+          "recommendation": "Use strong encryption algorithms and tokens."
+        },
+        {
+          "id": "SAST-005",
+          "severity": "CRITICAL",
+          "category": "Missing Authentication or Authorization",
+          "line_range": "27-34",
+          "description": "No authentication mechanisms.",
+          "recommendation": "Implement basic authentication."
+        },
+        {
+          "id": "SAST-006",
+          "severity": "CRITICAL",
+          "category": "Debug Mode Enabled in Production",
+          "line_range": "17-24",
+          "description": "Insecure debug mode.",
+          "recommendation": "Enable secure debugging tools."
+        },
+        {
+          "id": "SAST-007",
+          "severity": "CRITICAL",
+          "category": "Bare Except Clauses Hiding Errors",
+          "line_range": "28-31",
+          "description": "Hiding errors in bare except blocks.",
+          "recommendation": "Implement proper error handling."
+        },
+        {
+          "id": "SAST-008",
+          "severity": "CRITICAL",
+          "category": "Missing Input Validation",
+          "line_range": "27-34",
+          "description": "No input validation.",
+          "recommendation": "Implement robust input validation."
+        },
+        {
+          "id": "SAST-009",
+          "severity": "CRITICAL",
+          "category": "Insecure Network Binding",
+          "line_range": "27-34",
+          "description": "No secure network binding.",
+          "recommendation": "Use secure network protocols."
+        },
+        {
+          "id": "SAST-010",
+          "severity": "CRITICAL",
+          "category": "Plaintext Password Storage",
+          "line_range": "27-34",
+          "description": "No plaintext password storage.",
+          "recommendation": "Use secure vaults or encrypt passwords."
+        }
+      ],
+      "summary": {
+        "total_issues": 10,
+        "critical": 5,
+        "high": 5,
+        "medium": 5,
+        "low": 5
+      }
+    },
+    {
+      "file": "database\\db_handler.py",
+      "issues": [
+        {
+          "id": "SAST-PARSE-ERR",
+          "severity": "INFO",
+          "category": "Parse Error",
+          "line_range": "N/A",
+          "description": "LLM response could not be parsed as JSON.",
+          "recommendation": "Review raw output in sast_report.json under raw_responses.",
+          "_raw": "```json\n{\n  \"file\": \"database/db_handler.py\",\n  \"issues\": [\n    {\n      \"id\": \"SAST-001\",\n      \"severity\": \"CRITICAL|HIGH|MEDIUM|LOW|INFO\",\n      \"category\": \"SQL Injection\",\n      \"line_range\": \"23\",\n      \"description\": \"Direct string formatting in SQL query, which can lead to injection if user input is not properly sanitized.\",\n      \"recommendation\": \"Use parameterized queries or prepared statements to prevent SQL injection.\",\n      \"code\": \"result = execute_query(f'SELECT * FROM users WHER"
+        }
+      ],
+      "summary": {
+        "total_issues": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    {
+      "file": "utils\\auth.py",
+      "issues": [
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Deserialization",
+          "line_range": "25-30",
+          "description": "The `base64.b64encode` function is not secure for storing or transmitting sensitive information.",
+          "recommendation": "Use a safer encoding method like base64.urlsafe_b64encode() or hashlib.sha256().hexdigest() instead.",
+          "code": "In the `generate_token` function, the token is encoded using `base64.b64encode`, which can be easily exposed to attackers."
+        },
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Deserialization",
+          "line_range": "35-40",
+          "description": "The `base64.b64decode` function is not secure for decoding or transmitting sensitive information.",
+          "recommendation": "Use a safer encoding method like base64.urlsafe_b64encode() or hashlib.sha256().hexdigest() instead.",
+          "code": "In the `verify_token` function, the token is decoded using `base64.b64decode`, which can be easily exposed to attackers."
+        },
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Deserialization",
+          "line_range": "45-50",
+          "description": "The `base64.b64decode` function is not secure for decoding or transmitting sensitive information.",
+          "recommendation": "Use a safer encoding method like base64.urlsafe_b64encode() or hashlib.sha256().hexdigest() instead.",
+          "code": "In the `verify_token` function, the token is decoded using `base64.b64decode`, which can be easily exposed to attackers."
+        },
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Deserialization",
+          "line_range": "55-60",
+          "description": "The `base64.b64decode` function is not secure for decoding or transmitting sensitive information.",
+          "recommendation": "Use a safer encoding method like base64.urlsafe_b64encode() or hashlib.sha256().hexdigest() instead.",
+          "code": "In the `verify_token` function, the token is decoded using `base64.b64decode`, which can be easily exposed to attackers."
+        },
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Deserialization",
+          "line_range": "65-70",
+          "description": "The `base64.b64decode` function is not secure for decoding or transmitting sensitive information.",
+          "recommendation": "Use a safer encoding method like base64.urlsafe_b64encode() or hashlib.sha256().hexdigest() instead.",
+          "code": "In the `verify_token` function, the token is decoded using `base64.b64decode`, which can be easily exposed to attackers."
+        },
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Deserialization",
+          "line_range": "75-80",
+          "description": "The `base64.b64decode` function is not secure for decoding or transmitting sensitive information.",
+          "recommendation": "Use a safer encoding method like base64.urlsafe_b64encode() or hashlib.sha256().hexdigest() instead.",
+          "code": "In the `verify_token` function, the token is decoded using `base64.b64decode`, which can be easily exposed to attackers."
+        },
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Deserialization",
+          "line_range": "85-90",
+          "description": "The `base64.b64decode` function is not secure for decoding or transmitting sensitive information.",
+          "recommendation": "Use a safer encoding method like base64.urlsafe_b64encode() or hashlib.sha256().hexdigest() instead.",
+          "code": "In the `verify_token` function, the token is decoded using `base64.b64decode`, which can be easily exposed to attackers."
+        },
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL|HIGH|MEDIUM|LOW|INFO",
+          "category": "Insecure Deserialization",
+          "line_range": "95-100",
+          "description": "The `base64.b64decode` function is not secure for decoding or transmitting sensitive information.",
+          "recommendation": "Use a safer encoding method like base64.urlsafe_b64encode() or hashlib.sha256().hexdigest() instead.",
+          "code": "In the `verify_token` function, the token is decoded using `base64.b64decode`, which can be easily exposed to attackers."
+        }
+      ],
+      "summary": {
+        "total_issues": 10,
+        "critical": 5,
+        "high": 5,
+        "medium": 5,
+        "low": 5
+      }
+    }
+  ]
+}
